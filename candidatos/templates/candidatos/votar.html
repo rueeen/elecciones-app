@@ -1,0 +1,33 @@
+{% extends 'candidatos/base.html'%} {% block content %}
+<!--Formulario votos-->
+<div class="container">
+  <h1>Votos</h1>
+  {% if candidatos %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Nombe completo</th>
+        <th>Votar</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in candidatos %}
+      <tr>
+        <td>{{c.nombre}} {{c.apellido}}</td>
+        <td>
+          <form action="{% url 'registro' %}" method="post">
+            {% csrf_token %}
+            <input type="text" name="nombre" value="{{c.nombre}}" hidden>
+            <input type="text" name="apellido" value="{{c.apellido}}" hidden>
+            <button class="btn btn-primary">+ Voto</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No hay candidatos</p>
+  {% endif %}
+</div>
+{% endblock %}
